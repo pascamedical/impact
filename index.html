@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCAN Community Impact</title>
+    <link rel="stylesheet" href="impat.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="container">
+                <div class="logo">
+                    <a href="/">CCAN Impact</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#community">Community</a></li>
+                    <li><a href="#contact"></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <h1>Our Impact on Community</h1>
+                <p>Measuring and celebrating our contributions to neuroscience and society</p>
+            </div>
+        </section>
+
+        <section class="impact-overview">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="150">0</div>
+                        <p>Research Projects</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="2500">0</div>
+                        <p>Participants</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="75">0</div>
+                        <p>Publications</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="30">0</div>
+                        <p>Partner Institutions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="research-impact">
+            <div class="container">
+                <h2>Research Impact Over Time</h2>
+                <div class="chart-container">
+                    <canvas id="researchImpactChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="community-reach">
+            <div class="container">
+                <h2>Community Reach</h2>
+                <div class="chart-grid">
+                    <div class="chart-card">
+                        <h3>Demographic Distribution</h3>
+                        <canvas id="demographicsChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Research Areas</h3>
+                        <canvas id="researchAreasChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <h2>Impact Stories</h2>
+                <div class="testimonial-slider">
+                    <div class="testimonial-card">
+                        <div class="quote">"CCAN's research has significantly advanced our understanding of emotional processing."</div>
+                        <div class="author">- Dr. Caleb Barasa, Neuroscience Researcher</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="quote">"The center's work has helped develop better therapeutic approaches."</div>
+                        <div class="author">- Dr. Lepose Musa Leyan, Clinical Psychologist</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>CCAN</h3>
+                    <p>Center for Cognitive and Affective Neuroscience</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> infor@ccan.org</p>
+                    <p><i class="fas fa-phone"></i> +358 50 4318615</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animate numbers
+        function animateNumbers() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-count'));
+                let count = 0;
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+
+                const timer = setInterval(() => {
+                    count += increment;
+                    if (count >= target) {
+                        stat.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(count);
+                    }
+                }, 16);
+            });
+        }
+
+        // Research Impact Chart
+        const researchCtx = document.getElementById('researchImpactChart').getContext('2d');
+        new Chart(researchCtx, {
+            type: 'line',
+            data: {
+                labels: ['2019', '2020', '2021', '2022', '2023'],
+                datasets: [{
+                    label: 'Publications',
+                    data: [15, 22, 30, 42, 75],
+                    borderColor: '#003875',
+                    tension: 0.4
+                }, {
+                    label: 'Citations',
+                    data: [45, 78, 120, 180, 250],
+                    borderColor: '#00a6d6',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                }
+            }
+        });
+
+        // Demographics Chart
+        const demographicsCtx = document.getElementById('demographicsChart').getContext('2d');
+        new Chart(demographicsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Students', 'Researchers', 'Clinical Participants', 'Community Members'],
+                datasets: [{
+                    data: [30, 25, 25, 20],
+                    backgroundColor: ['#003875', '#00a6d6', '#ffd100', '#4caf50']
+                }]
+            }
+        });
+
+        // Research Areas Chart
+        const areasCtx = document.getElementById('researchAreasChart').getContext('2d');
+        new Chart(areasCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Cognitive Processing', 'Emotional Regulation', 'Social Neuroscience', 'Clinical Applications', 'Development'],
+                datasets: [{
+                    label: 'Research Focus',
+                    data: [90, 85, 75, 80, 70],
+                    backgroundColor: 'rgba(0, 166, 214, 0.2)',
+                    borderColor: '#00a6d6'
+                }]
+            }
+        });
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', animateNumbers);
+    </script>
+</body>
+</html>
